@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matryoshka: a Russian network that fakes news videos</title><meta name="description" content="What the Kremlin-linked Matryoshka network is, what it did in the 2026 US midterms, and how it works, with sources."><meta property="og:title" content="Matryoshka: a Russian network that fakes news videos"><meta property="og:description" content="What the Kremlin-linked Matryoshka network is, what it did in the 2026 US midterms, and how it works, with sources."><meta property="og:type" content="article">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>:root {
+  --paper: #f7f5f0; --card: #fffdf9; --ink: #1d1c1a; --muted: #5d5a54; --line: #ddd8cd;
+  --court: #a8322d; --official: #b45a12; --confirmed: #2f6b3c; --alleged: #8a6d00; --disputed: #6a3f8f; --context: #1f6577;
+  --serif: "Zodiak", Georgia, serif; --sans: "Satoshi", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--context); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.top { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+.eyebrow, .kicker { font: 700 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1 { font: 700 clamp(32px, 7vw, 56px)/1.05 var(--serif); margin: 0 0 14px; max-width: 18ch; letter-spacing: -.01em; }
+.sub { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 52ch; margin: 0 0 10px; }
+.meta { font-size: 14px; color: var(--muted); margin: 0; }
+.toc { position: sticky; top: 0; z-index: 5; background: rgba(247,245,240,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+.toc a { flex: none; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.toc a:hover { border-color: var(--ink); }
+.h2small { font: 700 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+.bottom { margin: 36px 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.bottom dl { margin: 0; display: grid; gap: 14px; }
+.bottom dt { font: 700 18px/1.3 var(--serif); }
+.bottom dd { margin: 2px 0 0; color: var(--muted); }
+.legend { margin-bottom: 20px; }
+.legend-grid { display: grid; gap: 10px; }
+.legend-grid div { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--muted); }
+.chip { flex: none; display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 4px; color: #fff; }
+.c-court { background: var(--court); } .c-official { background: var(--official); } .c-confirmed { background: var(--confirmed); }
+.c-alleged { background: var(--alleged); } .c-disputed { background: var(--disputed); } .c-context { background: var(--context); }
+.sec { padding: 44px 0 8px; border-top: 1px solid var(--line); }
+.sec h2 { font: 700 clamp(26px, 5vw, 38px)/1.12 var(--serif); margin: 0 0 8px; max-width: 24ch; }
+.q { color: var(--muted); margin: 0 0 18px; max-width: 60ch; }
+.answer { background: var(--card); border: 1px solid var(--line); border-left-width: 5px; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; max-width: 70ch; }
+.answer p { margin: 4px 0 0; font: 400 19px/1.45 var(--serif); }
+.ans-label { font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card.b-court, .answer.b-court { border-left-color: var(--court); } .card.b-official, .answer.b-official { border-left-color: var(--official); } .card.b-confirmed, .answer.b-confirmed { border-left-color: var(--confirmed); }
+.card.b-alleged, .answer.b-alleged { border-left-color: var(--alleged); } .card.b-disputed, .answer.b-disputed { border-left-color: var(--disputed); } .card.b-context, .answer.b-context { border-left-color: var(--context); }
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 24px; }
+.card { background: var(--card); border: 1px solid var(--line); border-left-width: 4px; border-radius: 8px; padding: 16px 18px; }
+.card h3 { font: 700 20px/1.25 var(--serif); margin: 10px 0 6px; }
+.card p { margin: 0 0 8px; }
+.card-top { min-height: 22px; }
+blockquote { margin: 8px 0 10px; padding: 8px 0 8px 14px; border-left: 2px solid var(--line); font: 400 17px/1.45 var(--serif); color: var(--ink); }
+.src summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--context); padding: 4px 0; }
+.src ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.src li { padding: 8px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+.src .lvl { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ladder { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 8px; max-width: 760px; }
+.ladder li { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.ladder li:nth-child(n+5) { opacity: .85; }
+.rung { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 15px/30px var(--sans); text-align: center; }
+.ladder strong, .checks strong { display: block; }
+.ladder span:not(.rung), .checks span { color: var(--muted); font-size: 15px; }
+.h3 { font: 700 22px/1.2 var(--serif); margin: 0 0 12px; }
+.checks { display: grid; gap: 10px; margin-bottom: 24px; }
+.checks div { border-top: 2px solid var(--ink); padding-top: 10px; }
+.method p { max-width: 68ch; }
+.foot { padding: 32px 20px 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 24px; }
+@media (min-width: 720px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .bottom dl { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .legend-grid { grid-template-columns: 1fr 1fr; }
+  .checks { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } .legend-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.fig { margin: -16px -18px 12px; }
+.fig img { display: block; width: 100%; height: auto; max-height: 720px; object-fit: contain; background: #f3f1ec; border-radius: 4px 7px 0 0; }
+.fig figcaption { font-size: 13px; color: var(--muted); padding: 8px 18px 0; }
+.em { background: linear-gradient(transparent 58%, rgba(180,90,18,.22) 58%); font-weight: 700; }
+
+.tog{display:flex;gap:10px;align-items:center;cursor:pointer}
+.tog input{width:18px;height:18px;flex:none}
+.togtip{font-size:14px;opacity:.75;margin-top:8px}
+.card .links{font-size:14px;opacity:.85;margin-top:6px}
+@media print{.toc,.legend{display:none} .card{break-inside:avoid}}
+</style></head><body>
+<header class="top"><div class="wrap"><p class="eyebrow">Evidence guide</p><h1 id="title"></h1>
+<p id="subtitle" class="sub"></p><p id="updated" class="meta"></p></div></header>
+<nav class="toc" aria-label="Sections"><div class="wrap" id="toc"></div></nav>
+<main class="wrap"><section id="bottom" class="bottom" aria-labelledby="bl"></section>
+<section class="legend" aria-labelledby="lg"><h2 id="lg" class="h2small">Labels (tick to show or hide)</h2><div id="legend" class="legend-grid"></div></section>
+<div id="sections"></div><section id="weigh" class="sec"></section><section id="check" class="sec"></section>
+<section id="method" class="sec method"></section></main>
+<footer class="wrap foot"><p>Evidence-first summary. Links open the original sources.</p></footer>
+<script>window.STORY = {"id": "matryoshka", "title": "Matryoshka: a Russian network that fakes news videos", "subtitle": "An evidence map of one disinformation campaign: what it is, what it did, who it targeted and how it works, with links to the original reporting.", "updated": "2026-11-18", "bottom_line": [["What it is", "A Kremlin-linked network, also called Operation Overload or Storm-1679, that makes short fake videos dressed up as real news outlets and spreads them with bot accounts on X, Bluesky and TikTok."], ["What it did in the 2026 US midterms", "Fake CNN-style videos, some with AI-cloned voices of Hollywood actors, smeared Democratic Senate candidates including Chris Pappas, Jon Ossoff and James Talarico."], ["Its signature move", "Turning reality upside down: one video, falsely credited to NewsGuard, claimed that real footage of a French missile test was AI-generated."], ["How sure is this?", "Each card has a label showing how well it is established, and every claim links to its source. Shared themes show alignment, not proof of coordination."]], "sections": [{"id": "about", "kicker": "Start here", "nav": "What is it?", "title": "What is Matryoshka?", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Matryoshka (Operation Overload, Storm-1679)", "body": "Kremlin-linked network, also called Operation Overload or Storm-1679, known for short fake videos branded with real news outlets and pushed by bot swarms on X, Bluesky and TikTok. Week of Nov 15, 2026: Antibot4Navalny found a campaign against Spain's Nov 29 election impersonating El País, El Mundo, AFP, Reuters, Euronews and France 24, arguing elections are useless and urging EU exit, an end to sanctions and Catalan secession (Maldita.es; The Insider). According to Maldita.es, AFP Factuel and Antibot4Navalny first spotted it in January 2024.", "conf": "official", "sources": [{"label": "The Insider - Kremlin-linked Matryoshka bots accuse France's Macron of militarism", "url": "https://theins.press/en/news/298069", "level": 4}]}]}, {"id": "s1", "kicker": "Matryoshka", "nav": "What it did", "title": "What it did", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Reality reversal: France's missile test footage called AI-generated, falsely attributed to NewsGuard", "body": "2026-10-13. A Matryoshka video falsely attributed to NewsGuard claimed footage of France's October 6 missile test was AI-generated. Calling real footage fake is a reality reversal meant to discredit genuine evidence.", "conf": "official", "sources": [{"label": "The Insider - Kremlin-linked Matryoshka bots accuse", "url": "https://theins.press/en/news/298069", "level": 4}]}, {"title": "Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH)", "body": "2026-10-13. The Kremlin-linked Matryoshka network (also called Operation Overload or Storm-1679) spread fake videos using AI voice clones of Hollywood actors, branded as CNN, the New York Times or Mother Jones. Fake CNN-style reports smeared Democratic Senate candidates including Chris Pappas (NH), Jon Ossoff, James Talarico, Mary Peltola, Roy Cooper and Sherrod Brown. Bot accounts pushed them across X, Bluesky and TikTok.", "conf": "official", "sources": [{"label": "MS NOW - A Russian disinformation campaign is doctoring", "url": "https://www.ms.now/news/russia-election-influencing-campaign-targeting-democrats", "level": 4}, {"label": "AFP Fact Check - factcheck.afp.com-doc.afp.com", "url": "https://factcheck.afp.com/doc.afp.com.C8DF3G8", "level": 4}, {"label": "Antibot4Navalny - x", "url": "https://x.com/antibot4navalny/status/2100655497267359854", "level": 4}]}]}, {"id": "s6", "kicker": "Matryoshka", "nav": "Who it targeted", "title": "Who it targeted", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Chris Pappas", "body": "**Type:** Senate candidate, 2026 US midterms\n\nNamed in October 2026 reporting on Matryoshka's fake news videos (sources under \"What it did\").", "conf": "context", "sources": [], "kicker": "target"}, {"title": "James Talarico", "body": "**Type:** Senate candidate, 2026 US midterms\n\nNamed in October 2026 reporting on Matryoshka's fake news videos (sources under \"What it did\").", "conf": "context", "sources": [], "kicker": "target"}, {"title": "Jon Ossoff", "body": "**Type:** Senate candidate, 2026 US midterms\n\nNamed in October 2026 reporting on Matryoshka's fake news videos (sources under \"What it did\").", "conf": "context", "sources": [], "kicker": "target"}, {"title": "Mary Peltola", "body": "**Type:** Senate candidate, 2026 US midterms\n\nNamed in October 2026 reporting on Matryoshka's fake news videos (sources under \"What it did\").", "conf": "context", "sources": [], "kicker": "target"}, {"title": "Roy Cooper", "body": "**Type:** Senate candidate, 2026 US midterms\n\nNamed in October 2026 reporting on Matryoshka's fake news videos (sources under \"What it did\").", "conf": "context", "sources": [], "kicker": "target"}, {"title": "Sherrod Brown", "body": "**Type:** Senate candidate, 2026 US midterms\n\nNamed in October 2026 reporting on Matryoshka's fake news videos (sources under \"What it did\").", "conf": "context", "sources": [], "kicker": "target"}]}, {"id": "s3", "kicker": "Matryoshka", "nav": "Narratives", "title": "Narratives", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Defense means war", "body": "Seen in the Matryoshka videos described above.", "conf": "context", "sources": [], "kicker": "narrative"}, {"title": "Real evidence is fake", "body": "Seen in the Matryoshka videos described above.", "conf": "context", "sources": [], "kicker": "narrative"}, {"title": "Democrats are criminals", "body": "Matryoshka examples: Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "narrative"}, {"title": "Media brands confirm scandal", "body": "Matryoshka examples: Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17).", "conf": "context", "sources": [], "kicker": "narrative"}, {"title": "Transgender fearmongering", "body": "Matryoshka examples: Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "narrative"}]}, {"id": "s4", "kicker": "Matryoshka", "nav": "Techniques", "title": "Techniques", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Impersonate fact-checker", "body": "Seen in the Matryoshka videos described above.", "conf": "context", "sources": [], "kicker": "technique"}, {"title": "AI voice cloning of celebrities", "body": "Matryoshka examples: Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "technique"}, {"title": "Impersonate news outlet", "body": "Matryoshka examples: Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "technique"}, {"title": "Target fact-checkers with fakes", "body": "Matryoshka examples: Spain 29N: Matryoshka launches a 'useless elections' campaign faking El País, AFP and Reuters, pushing EU exit and Catalan secession (2026-11-15); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "technique"}]}, {"id": "s7", "kicker": "Matryoshka", "nav": "Impersonated brands", "title": "Impersonated brands", "question": "", "answer": "", "conf": "context", "cards": [{"title": "NewsGuard", "body": "**Roles:** brand, publisher\n\nSeen in the Matryoshka videos described above.", "conf": "context", "sources": [], "kicker": "publisher"}, {"title": "CNN", "body": "**Roles:** brand, publisher\n\nMatryoshka examples: Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "publisher"}, {"title": "Mother Jones", "body": "Matryoshka examples: Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "brand"}, {"title": "New York Times", "body": "Matryoshka examples: Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "brand"}]}, {"id": "s5", "kicker": "Matryoshka", "nav": "Channels", "title": "Channels", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Matryoshka X repost swarm (X)", "body": "**Platform:** X\n\nMatryoshka examples: Spain 29N: Matryoshka launches a 'useless elections' campaign faking El País, AFP and Reuters, pushing EU exit and Catalan secession (2026-11-15); Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "channel"}, {"title": "Matryoshka Bluesky accounts (Bluesky)", "body": "**Platform:** Bluesky\n\nMatryoshka examples: Spain 29N: Matryoshka launches a 'useless elections' campaign faking El País, AFP and Reuters, pushing EU exit and Catalan secession (2026-11-15); Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "channel"}, {"title": "Matryoshka TikTok accounts (TikTok)", "body": "**Platform:** TikTok\n\nMatryoshka examples: Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "channel"}]}, {"id": "s9", "kicker": "Matryoshka", "nav": "Indicators", "title": "Indicators", "question": "", "answer": "", "conf": "context", "cards": [{"title": "#AllDemocratsAreCriminals", "body": "Matryoshka examples: Update: Matryoshka bots inflate views of fake videos against Democrats (2026-10-17); Matryoshka fakes target US Senate Democrats, including Chris Pappas (NH) (2026-10-13).", "conf": "context", "sources": [], "kicker": "hashtag"}]}, {"id": "s10", "kicker": "Matryoshka", "nav": "Elections", "title": "Elections", "question": "", "answer": "", "conf": "context", "cards": [{"title": "US midterms 2026-11-03", "body": "Matryoshka's fake videos targeted Democratic Senate candidates in the weeks before the November 3, 2026 midterm elections.", "conf": "context", "sources": [], "kicker": "election"}]}, {"id": "s2", "kicker": "Matryoshka", "nav": "Actors", "title": "Actors", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Matryoshka network", "body": "**Country:** Russia · **Type:** state-linked\n\nMatryoshka examples: Spain 29N: Matryoshka launches a 'useless elections' campaign faking El País, AFP and Reuters, pushing EU exit and Catalan secession (2026-11-15); Reality reversal: Kyiv suburb clash over 'tortured recruits' becomes a Matryoshka 'secret Azov prison' campaign (2026-11-08).", "conf": "context", "sources": [], "kicker": "actor"}]}, {"id": "s8", "kicker": "Matryoshka", "nav": "Sources", "title": "Sources", "question": "", "answer": "", "conf": "context", "cards": [{"title": "Kremlin-linked Matryoshka bots accuse France’s Macron of militarism and Germany’s Merz of profiting from aid to Ukraine", "body": "The Insider", "conf": "context", "sources": [{"label": "Original article", "url": "https://theins.press/en/news/298069", "level": 4}, {"label": "Archived copy (Wayback Machine)", "url": "https://web.archive.org/web/20261010165158/https://theins.press/en/news/298069", "level": 4}]}, {"title": "A Russian disinformation campaign is doctoring celebrity videos to meddle in the midterms", "body": "MS NOW", "conf": "context", "sources": [{"label": "Original article", "url": "https://www.ms.now/news/russia-election-influencing-campaign-targeting-democrats", "level": 4}]}, {"title": "Fact check article", "body": "AFP Fact Check", "conf": "context", "sources": [{"label": "Original article", "url": "https://factcheck.afp.com/doc.afp.com.C8DF3G8", "level": 4}, {"label": "Archived copy (Wayback Machine)", "url": "https://web.archive.org/web/20260919051932/https://factcheck.afp.com/doc.afp.com.C8DF3G8", "level": 4}]}, {"title": "Post on X documenting the campaign", "body": "Antibot4Navalny", "conf": "context", "sources": [{"label": "Original article", "url": "https://x.com/antibot4navalny/status/2100655497267359854", "level": 4}]}, {"title": "Antibot4Navalny", "body": "Volunteer researchers who track Russian bot networks on X. They helped expose Matryoshka.", "conf": "context", "sources": [{"label": "@antibot4navalny on X", "url": "https://x.com/antibot4navalny", "level": 3}]}]}], "method": ["Made from an evidence board in an independent research notebook on disinformation and influence operations. The notes were last checked on November 18, 2026; this sharing copy was prepared on December 4, 2026.", "Each card is labeled by how well it is established. **A shared narrative or a nearby date shows alignment, not proof of coordination.** Source links open the original reporting, with archived copies where available."]};</script><script>// Reusable story viewer. Reads stories/<id>.json (?story=id, default steele).
+const CONF = {
+  court:     { label: "Court record",          tip: "Decided by a judge or jury, or admitted in a guilty plea." },
+  official:  { label: "Official finding",      tip: "Concluded by an official investigation or a researcher who published the evidence." },
+  confirmed: { label: "Documented",            tip: "On the record in documents, filings or screenshots." },
+  alleged:   { label: "Alleged or unknown",    tip: "Charged, claimed or suspected, but not proven." },
+  disputed:  { label: "Their own account",     tip: "What a person says about themselves, or a finding with an important limit." },
+  context:   { label: "Context",               tip: "Background that helps explain the rest." },
+};
+const LEVELS = {
+  1: "Court or government record",
+  2: "Official investigation",
+  3: "Researchers with published data",
+  4: "News report",
+  5: "Analysis or commentary",
+  6: "Personal observation",
+};
+const LADDER = [
+  ["Court records and sworn testimony", "Tested by the other side, with penalties for lying."],
+  ["Official investigations, especially bipartisan ones", "Large evidence base, named authors, dissent noted in writing."],
+  ["Platform takedowns and researchers who publish their data", "You can check the accounts and evidence yourself."],
+  ["News reporting with named sources and corrections", "Accountable editors, a public record of fixing mistakes."],
+  ["Commentary and opinion", "Useful for arguments, not for facts. Look for what it links to."],
+  ["Anonymous viral posts", "No one accountable. Treat as a claim to check, never as proof."],
+];
+const CHECKS = [
+  ["Who made it?", "Can you name the person or organization? Do they say who they are?"],
+  ["Are they accountable?", "Would they pay a price for being wrong: a correction, a court, a reputation?"],
+  ["Do they show the evidence?", "Documents, data, recordings, or just assertions?"],
+  ["Can you check it?", "Do links go to the original, or to someone else repeating it?"],
+  ["Do independent sources agree?", "Different outlets, different motives, same facts?"],
+];
+const DIY = [
+  ["Look at a page's history", "On Facebook, open the page, then About, then Page transparency. Watch for name changes, a creation date that doesn't fit, and managers in unexpected countries.", "https://www.facebook.com/help/323314944866264"],
+  ["Search an image backwards", "Upload or paste a photo into a reverse image search to find where it first appeared.", "https://images.google.com/"],
+  ["Find what a page used to say", "Paste a link into the Wayback Machine to see older copies.", "https://web.archive.org/"],
+  ["Spot machine-written text", "Phrases like 'Certainly!' or 'As an AI' at the top of a post are leftovers from a chatbot reply."],
+  ["Read sideways", "Before reading a viral claim closely, open a new tab and search who is behind it. Professional fact-checkers do this first."],
+];
+
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong class="em">$1</strong>');
+const chip = (k) => `<span class="chip c-${k}" title="${esc(CONF[k].tip)}">${CONF[k].label}</span>`;
+
+function card(c) {
+  const d = el("article", `card b-${c.conf}`);
+  d.dataset.conf = c.conf;
+  let h = c.image ? `<figure class="fig"><img src="${esc(c.image.src)}" alt="${esc(c.image.alt)}" loading="lazy"><figcaption>${esc(c.image.caption)}</figcaption></figure>` : "";
+  h += `<div class="card-top">${chip(c.conf)}</div><h3>${esc(c.title)}</h3><p>${rich(c.body)}</p>`;
+  if (c.quote) h += `<blockquote>“${esc(c.quote)}”</blockquote>`;
+  if (c.sources && c.sources.length) {
+    h += `<details class="src"><summary>${c.sources.length} source${c.sources.length > 1 ? "s" : ""}</summary><ul>` +
+      c.sources.map((s) => `<li><a href="${esc(s.url)}" ${s.url.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${esc(s.label)}</a><span class="lvl">Level ${s.level}: ${LEVELS[s.level]}</span></li>`).join("") +
+      `</ul></details>`;
+  }
+  d.innerHTML = h;
+  return d;
+}
+
+function render(st) {
+  document.title = st.title;
+  $("#title").textContent = st.title;
+  $("#subtitle").textContent = st.subtitle;
+  $("#updated").textContent = "Last checked " + new Date(st.updated + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+  const b = $("#bottom");
+  if (!st.bottom_line || !st.bottom_line.length) b.style.display = "none"; else b.innerHTML = `<h2 id="bl" class="h2small">The short version</h2><dl>` +
+    st.bottom_line.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") + `</dl>`;
+
+  const used = Object.keys(CONF).filter((k) => st.sections.some((s) => s.cards.some((c) => c.conf === k)));
+  $("#legend").innerHTML = used.map((k) => `<label class="tog"><input type="checkbox" checked data-conf="${k}"> ${chip(k)}<span>${esc(CONF[k].tip)}</span></label>`).join("") +
+    `<p class="togtip">Untick a label to hide those cards. Tick it again to bring them back.</p>`;
+  $("#legend").addEventListener("change", () => {
+    const off = [...document.querySelectorAll("#legend input:not(:checked)")].map((i) => i.dataset.conf);
+    document.querySelectorAll("article.card[data-conf]").forEach((a) => { a.style.display = off.includes(a.dataset.conf) ? "none" : ""; });
+  });
+
+  const toc = $("#toc"), wrap = $("#sections");
+  const navItems = st.sections.map((s) => [s.id, s.nav || s.kicker]).concat([["weigh", "Weigh a source"], ["check", "Check it yourself"]]);
+  toc.innerHTML = navItems.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("");
+
+  st.sections.forEach((s) => {
+    const sec = el("section", "sec");
+    sec.id = s.id;
+    sec.innerHTML = `<p class="kicker">${esc(s.kicker || "")}</p><h2>${esc(s.title)}</h2>` +
+      (s.question ? `<p class="q">${esc(s.question)}</p>` : "") +
+      (s.answer ? `<div class="answer b-${s.conf}"><span class="ans-label">Short answer</span><p>${rich(s.answer)}</p></div>` : "");
+    const grid = el("div", "cards");
+    s.cards.filter((c) => !c.hidden).forEach((c) => grid.appendChild(card(c)));
+    sec.appendChild(grid);
+    wrap.appendChild(sec);
+  });
+
+  $("#weigh").innerHTML = `<p class="kicker">A tool for any topic</p><h2>How to weigh a source</h2>
+    <p class="q">Not all sources are equal. Every link above is tagged with a level from this ladder.</p>
+    <ol class="ladder">${LADDER.map(([t, d], i) => `<li><span class="rung">${i + 1}</span><div><strong>${esc(t)}</strong><span>${esc(d)}</span></div></li>`).join("")}</ol>
+    <h3 class="h3">Five questions to ask</h3>
+    <div class="checks">${CHECKS.map(([t, d]) => `<div><strong>${esc(t)}</strong><span>${esc(d)}</span></div>`).join("")}</div>`;
+
+  $("#check").innerHTML = `<p class="kicker">Try it</p><h2>Check it yourself</h2>
+    <p class="q">Five habits that take under a minute each.</p>
+    <div class="cards">${DIY.map(([t, d, u]) => `<article class="card b-context"><h3>${esc(t)}</h3><p>${esc(d)}</p>${u ? `<p><a href="${u}" target="_blank" rel="noopener">Open tool</a></p>` : ""}</article>`).join("")}</div>`;
+
+  $("#method").innerHTML = `<p class="kicker">About this guide</p><h2>How this was made</h2>` + (st.method || []).map((p) => `<p>${rich(p)}</p>`).join("");
+}
+
+render(window.STORY);
+</script></body></html>
