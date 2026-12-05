@@ -49,7 +49,8 @@ for s, c in cards:
         prof = ec.raw_body(ec.Notes().find("Operations/Matryoshka.md"))
         m = re.search(r"> \[!abstract\][^\n]*\n((?:>.*\n?)+)", prof)
         about = ec.plain(m.group(1)) if m else c["body"]
-        c["body"] = about + ("\n\nThe sources below cover all 11 incidents linked to Matryoshka in the research notes.")
+        n_inc = len(c.get("groups", []))
+        c["body"] = about + (f"\n\nThe sources below cover all {n_inc} incidents linked to Matryoshka in the research notes.")
         about_card = c
     if "antibot4navalny" in t.casefold() and c.get("kicker") == "channel":
         c["title"] = "Antibot4Navalny (researchers)"
