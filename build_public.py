@@ -69,6 +69,35 @@ for s in story["sections"]:
         s["title"] = s["nav"] = "Who it targeted"
     s["kicker"] = "Matryoshka"
 
+# "What it did": every incident filed under Matryoshka in the research notes, oldest first, plus one related
+# incident from a different operation, clearly labeled. The "Newer incidents" section is folded into this
+# (its other incidents' sources stay listed under the Matryoshka profile card and in All sources).
+notes = ec.Notes()
+mine, related = [], []
+for p in sorted((VAULT / "Items").rglob("*.md")):
+    fm = ec.read_note(p)[0]
+    if str(fm.get("type", "")) != "item":
+        continue
+    if TOPIC.search(str(fm.get("operation", "") or "")):
+        mine.append((str(fm.get("date", "")), p))
+    elif p.stem.startswith("US-2026-10-20-01 Doppelg"):
+        related.append((str(fm.get("date", "")), p))
+did = []
+for d, p in sorted(mine):
+    c = ec.note_card(p, notes)
+    did.append(c)
+for d, p in related:
+    c = ec.note_card(p, notes)
+    c["title"] = "Related (a different Russian operation): " + c["title"]
+    did.append(c)
+for s in story["sections"]:
+    if s["title"] in ("What it did", "Items"):
+        s["cards"] = did
+        s["title"] = s["nav"] = "What it did"
+        s["question"] = (f"All {len(mine)} incidents filed under Matryoshka in the research notes, oldest first, "
+                         "each with its own sources.")
+story["sections"] = [s for s in story["sections"] if not s["title"].startswith("Newer incidents")]
+
 # move the profile to the top
 for s in story["sections"]:
     if about_card in s["cards"]:
