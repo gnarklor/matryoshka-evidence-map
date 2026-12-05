@@ -74,6 +74,9 @@ for s in story["sections"]:
 # incident from a different operation, clearly labeled. The "Newer incidents" section is folded into this
 # (its other incidents' sources stay listed under the Matryoshka profile card and in All sources).
 notes = ec.Notes()
+# Related = incidents of other campaigns that the Matryoshka note lists (they name Matryoshka as a player),
+# plus the Doppelgänger midterms incident.
+listed = {m.group(2).strip() for m in ec.ITEM_LINE.finditer(ec.raw_body(VAULT / "Operations" / "Matryoshka.md"))}
 mine, related = [], []
 for p in sorted((VAULT / "Items").rglob("*.md")):
     fm = ec.read_note(p)[0]
@@ -81,22 +84,28 @@ for p in sorted((VAULT / "Items").rglob("*.md")):
         continue
     if TOPIC.search(str(fm.get("operation", "") or "")):
         mine.append((str(fm.get("date", "")), p))
-    elif p.stem.startswith("US-2026-10-20-01 Doppelg"):
+    elif p.stem in listed or p.stem.startswith("US-2026-10-20-01 Doppelg"):
         related.append((str(fm.get("date", "")), p))
+related.sort()
 did = []
 for d, p in sorted(mine):
     c = ec.note_card(p, notes)
     did.append(c)
 for d, p in related:
     c = ec.note_card(p, notes)
-    c["title"] = "Related (a different Russian operation): " + c["title"]
+    op = str(ec.read_note(p)[0].get("operation", "") or "another campaign")
+    c["title"] = f"Related ({op}, not a Matryoshka operation): " + c["title"]
     did.append(c)
+COUNTS = (f"{len(mine)} Matryoshka operations, plus {len(related)} related incidents from other campaigns")
 for s in story["sections"]:
     if s["title"] in ("What it did", "Items"):
         s["cards"] = did
         s["title"] = s["nav"] = "What it did"
-        s["question"] = (f"All {len(mine)} incidents filed under Matryoshka in the research notes, oldest first, "
-                         "each with its own sources.")
+        s["question"] = (f"{COUNTS}, each with its own sources. Matryoshka operations come first, oldest first; "
+                         "the related incidents follow.")
+about_card["body"] = re.sub(r"The sources below cover all \d+ incidents linked to Matryoshka in the research notes\.",
+                            f"The research notes link {len(mine) + len(related)} incidents to Matryoshka: {COUNTS}. "
+                            "All are shown under What it did.", about_card["body"])
 story["sections"] = [s for s in story["sections"] if not s["title"].startswith("Newer incidents")]
 
 # move the profile to the top
